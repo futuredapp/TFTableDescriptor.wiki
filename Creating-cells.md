@@ -15,6 +15,8 @@ Design your cell in xib.
 ## Height
 If you want height of cell to be calculated dynamically by autolayout, setup constraints from up to down. Also for support iOS 7, use wherever you can TFExplicitLabel instead of UILabel. It prevents the text size to be calculated wrong on widescreen devices.
 
+<img src="https://github.com/thefuntasty/TFTableDescriptor/blob/master/screenshot2.png" width=300px />
+
 If your cell have static height, implement **+ (NSNumber *)height**
 ```objective-c
 + (NSNumber *)height {
@@ -57,3 +59,16 @@ and create IBAction method inside .m file and connect it with buttons. In the me
 }
 ```
 You can pass some object as sender like cell, button, etc.
+
+Now you can set appropriate actions in you controller.
+```objective-c
+row = [TFRowDescriptor descriptorWithRowClass:[MyButtonCell class] data:nil tag:nil];
+[row setActionBlock:^(TFRowAction *action) {
+        
+    if (action.actionType == MyButtonCellActionTypeTriggerButton1) {
+        [[[UIAlertView alloc] initWithTitle:@"Action block" message:@"This message was triggered by block" delegate:nil cancelButtonTitle:@"Close" otherButtonTitles: nil] show];
+     }
+}];
+```
+
+More about implementing actions can be found in Table description article. 
